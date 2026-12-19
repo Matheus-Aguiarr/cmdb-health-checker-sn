@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2347852_cmdb_h_0.CMDBTestDataSeeder</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Script include que gera dados ficticios na tabela cmdb_ci_computer. Explicação dos métodos: &#13;
+&#13;
+seed: gera os dados ficticios dentro da tabela. &#13;
+_createOrUpdate: decide se está criando ou atualizando os dados, e seta eles. &#13;
+_makeStale: torna o registro antigo (no caso deste script include, apenas o ultimo registro)&#13;
+cleanup: limpa todos os dados ficticios criados.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>CMDBTestDataSeeder</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var CMDBTestDataSeeder = Class.create();
+CMDBTestDataSeeder.prototype = {
+    initialize: function() {},
+
+    seed: function() {
+        var ownerId = gs.getUserID(); //Eu mesmo como dono 
+
+        // variavel que guarda os valores que vao popular os CIs 
+        var testData = [{
+                name: 'NB-TESTE-001',
+                owner: ownerId,
+                serial: 'SN-001'
+            },
+
+            {
+                name: 'NB-TESTE-002',
+                owner: ownerId,
+                serial: 'SN-002'
+            },
+
+            {
+                name: 'NB-TESTE-003',
+                owner: ownerId,
+                serial: 'SN-003'
+            },
+
+            {
+                name: 'NB-TESTE-004',
+                owner: '',
+                serial: 'SN-004'
+            },
+
+            {
+                name: 'NB-TESTE-005',
+                owner: '',
+                serial: 'SN-005'
+            },
+
+            {
+                name: 'NB-TESTE-006',
+                owner: ownerId,
+                serial: 'SN-DUP-001'
+            },
+
+            {
+                name: 'NB-TESTE-007',
+                owner: ownerId,
+                serial: 'SN-DUP-001'
+            },
+
+            {
+                name: 'NB-TESTE-008',
+                owner: ownerId,
+                serial: 'SN-008'
+            }
+        ];
+
+        for (var i = 0; i < testData.length; i++) {
+            this._createOrUpdate(testData[i]); // loop que cria os ci's usando o método _createOrUpdate que recebe o dado como parametro 
+        }
+
+        this._makeStale('NB-TESTE-008', 45); //jogando a data de criação apenas do oitavo registro para 45 dias atrás
+        gs.info('Dados fictícios criados: 8 CIs NB-TESTE');
+    },
+
+    _createOrUpdate: function(data) {
+        var gr = new GlideRecord('cmdb_ci_computer');
+        gr.addQuery('name', data.name); //procura registros que o campo nome é igual ao campo nome do dado passado no parametro do metodo
+        gr.query();
+
+        if (!gr.next()) { //se nao encontrou next, inicializa um novo registro e seta o valor de name como data.name
+            gr.initialize();
+            gr.setValue('name', data.name);
+        }
+
+        // esse fica fora do if por que deve rodar independentemente do registro ser novo ou não
+        gr.setValue('owned_by', data.owner);
+        gr.setValue('serial_number', data.serial);
+        gr.update();
+    },
+
+    _makeStale: function(name, days) { // vai ser o metodo que vai jogar a data de criação pra quantidade de dias antes que o usuario colocar no parametro 
+        var gr = new GlideRecord('cmdb_ci_computer');
+        gr.addQuery('name', name);
+        gr.query();
+
+        if (gr.next()) { //se encontrar o registro
+            var oldDate = new GlideDateTime();
+            oldDate.addDaysUTC(-days); //puxa o valor de hoje em dia e coloca -dias escolhidos pelo usuário no parametro do metodo
+
+            gr.autoSysFields(false); // não atualiza sys_updated_on sozinho
+            gr.setWorkflow(false); // não dispara BRs
+            gr.setValue('sys_updated_on', oldDate);
+            gr.update();
+        }
+    },
+
+    cleanup: function() { //remove todos os dados ficticios. 
+        var gr = new GlideRecord('cmdb_ci_computer');
+        gr.addQuery('name', 'STARTSWITH', 'NB-TESTE');
+        gr.query();
+        gr.deleteMultiple();
+        gs.info('Dados fictícios removidos. ');
+    },
+
+    type: 'CMDBTestDataSeeder'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 00:58:28</sys_created_on>
+        <sys_id>5e203cf8835113101eece430ceaad311</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>CMDBTestDataSeeder</sys_name>
+        <sys_package display_value="CMDB Health Checker " source="x_2347852_cmdb_h_0">c66ce434835113101eece430ceaad38e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="CMDB Health Checker ">c66ce434835113101eece430ceaad38e</sys_scope>
+        <sys_update_name>sys_script_include_5e203cf8835113101eece430ceaad311</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 00:58:28</sys_updated_on>
+    </sys_script_include>
+</record_update>

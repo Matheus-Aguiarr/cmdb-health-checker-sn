@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="e92dac74835113101eece430ceaad318" label="audit" max_length="40" name="x_2347852_cmdb_h_0_audit" type="collection">
+        <element label="Details" max_length="40" name="details" type="string"/>
+        <element choice="1" label="Severity" max_length="40" name="severity" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Média" sequence="1" value="m_dia"/>
+                <element inactive_on_update="false" label="Alta" sequence="2" value="alta"/>
+                <element inactive_on_update="false" label="Baixa" sequence="0" value="baixa"/>
+            </choice>
+        </element>
+        <element label="Resolved" max_length="40" name="resolved" type="boolean"/>
+        <element label="CI" max_length="32" name="ci" reference="cmdb_ci" type="reference"/>
+        <element choice="1" label="Issue Type" max_length="255" name="issue_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Desatualizado" sequence="1" value="desatualizado"/>
+                <element inactive_on_update="false" label="Sem Dono" sequence="0" value="sem_dono"/>
+                <element inactive_on_update="false" label="Serial Duplicado" sequence="2" value="serial_duplicado"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <index name="index">
+            <element name="ci"/>
+        </index>
+    </element>
+</database>
