@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="e92dac74835113101eece430ceaad318" label="audit" max_length="40" name="x_2347852_cmdb_h_0_audit" type="collection">
-        <element label="Details" max_length="40" name="details" type="string"/>
+        <element label="Details" max_length="255" name="details" type="string"/>
         <element choice="1" label="Severity" max_length="40" name="severity" type="choice">
             <choice>
                 <element inactive_on_update="false" label="Média" sequence="1" value="m_dia"/>

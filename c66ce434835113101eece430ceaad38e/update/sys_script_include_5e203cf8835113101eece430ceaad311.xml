@@ -105,7 +105,6 @@ CMDBTestDataSeeder.prototype = {
             oldDate.addDaysUTC(-days); //puxa o valor de hoje em dia e coloca -dias escolhidos pelo usuário no parametro do metodo
 
             gr.autoSysFields(false); // não atualiza sys_updated_on sozinho
-            gr.setWorkflow(false); // não dispara BRs
             gr.setValue('sys_updated_on', oldDate);
             gr.update();
         }
@@ -125,13 +124,13 @@ CMDBTestDataSeeder.prototype = {
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-19 00:58:28</sys_created_on>
         <sys_id>5e203cf8835113101eece430ceaad311</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>CMDBTestDataSeeder</sys_name>
         <sys_package display_value="CMDB Health Checker " source="x_2347852_cmdb_h_0">c66ce434835113101eece430ceaad38e</sys_package>
         <sys_policy/>
         <sys_scope display_value="CMDB Health Checker ">c66ce434835113101eece430ceaad38e</sys_scope>
         <sys_update_name>sys_script_include_5e203cf8835113101eece430ceaad311</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-19 00:58:28</sys_updated_on>
+        <sys_updated_on>2026-12-19 13:39:42</sys_updated_on>
     </sys_script_include>
 </record_update>
