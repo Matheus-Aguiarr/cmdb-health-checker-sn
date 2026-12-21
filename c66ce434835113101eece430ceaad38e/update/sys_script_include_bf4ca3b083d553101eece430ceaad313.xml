@@ -7,7 +7,13 @@
         <client_callable>false</client_callable>
         <description>findWithoutOwner: busca todos os registros cmdb_ci_computer com o prefixo de teste (NB-TESTE) que estão com o owned_by == null; &#13;
 &#13;
-findStale: busca todos os registros com o prefixo de teste que estão sem atualização a mais de tantos dias (definido via parâmetro) </description>
+findStale: busca todos os registros com o prefixo de teste que estão sem atualização a mais de tantos dias (definido via parâmetro) &#13;
+&#13;
+findDuplicateSerials: retorna todos os CIs de teste cujo serial_number é igual;&#13;
+&#13;
+_createIssue: cria um registro de auditoria para o CI, sem duplicar outro registro que ja exista aberto igual anteriormente&#13;
+&#13;
+</description>
         <mobile_callable>false</mobile_callable>
         <name>CMDBHealthChecker</name>
         <sandbox_callable>false</sandbox_callable>
@@ -17,6 +23,7 @@ CMDBHealthChecker.prototype = {
 		// Prefixo dos CIs fictícios, pra auditoria só olhar os dados de teste; Numa CMDB real, seria sem este filtro
 		this.testPrefix = 'NB-TESTE'; 
 		this.auditTable = 'x_2347852_cmdb_h_0_audit';
+		this.staleDays = 30; 
     },
 
 	// Retorna os CIs de teste que estão sem dono (owned_by vazio)
@@ -62,19 +69,152 @@ CMDBHealthChecker.prototype = {
 		return results;
 	},
 
+	// Retorna os CIs cujo serial_number aparece igual
+	findDuplicateSerials: function() { 
+		var results = []; 
+
+		var ga = new GlideAggregate('cmdb_ci_computer'); 
+		ga.addQuery('name', 'STARTSWITH', this.testPrefix);
+		ga.addNotNullQuery('serial_number');
+		ga.groupBy('serial_number'); 
+		ga.addAggregate('COUNT');
+		ga.addHaving('COUNT', '>', 1); 
+		ga.query();
+
+		while(ga.next()) { 
+			var serial = ga.getValue('serial_number'); 
+
+			var gr = new GlideRecord('cmdb_ci_computer'); 
+			gr.addQuery('name', 'STARTSWITH', this.testPrefix);
+			gr.addQuery('serial_number', serial); 
+			gr.orderBy('name'); 
+			gr.query(); 
+
+			while(gr.next()) { 
+				results.push({
+					sys_id: gr.getUniqueValue(), 
+					name: gr.getValue('name'), 
+					serial_number: serial
+				});
+			}
+		}
+
+		return results; 
+	},
+
+	// Cria um registro de auditoria para o CI, sem duplicar problema aberto igual 
+	_createIssue: function (ciSysId, issueType, details) {
+		//busca se ja existe problema aberto para esse CI 
+		var existing = new GlideRecord(this.auditTable);
+		existing.addQuery('ci', ciSysId); 
+		existing.addQuery('issue_type', issueType); 
+		existing.addQuery('resolved', false); 
+		existing.query();
+
+		if(existing.next()) { 
+			return { 
+				created: false, 
+				sys_id: existing.getUniqueValue(), 
+				number: existing.getValue('number')
+			};
+		}
+
+		var gr = new GlideRecord(this.auditTable); 
+		gr.initialize(); 
+		gr.setValue('ci', ciSysId); 
+		gr.setValue('issue_type', issueType); 
+		gr.setValue('details', details); 
+		gr.setValue('resolved', false); 
+		var newSysId = gr.insert(); 
+
+		return { 
+			created: true, 
+			sys_id: newSysId, 
+			number: gr.getValue('number')
+		};
+
+	},
+
+	// Executa todos os detectores e registra os problemas encontrados
+	runAudit: function() { 
+		var summary = {
+			sem_dono: { found: 0, created: 0, existing: 0},
+			desatualizado: { found: 0, created: 0, existing: 0},
+			serial_duplicado: { found: 0, created: 0, existing: 0},
+			total_found: 0, 
+			total_created: 0
+		}; 
+		// CIs sem Dono
+		var semDono = this.findWithoutOwner(); 
+		summary.sem_dono.found = semDono.length; 
+
+		for (var i = 0; i < semDono.length; i++) { 
+			var r1 = this._createIssue(
+				semDono[i].sys_id, 
+				'sem_dono', 
+				'CI sem dono (owned_by vazio)'
+			);
+
+			if(r1.created) summary.sem_dono.created++;
+			else summary.sem_dono.existing++;		
+		}
+
+		// CIs desatualizados a mais de 30 dias
+		var desatualizados = this.findStale(this.staleDays); 
+		summary.desatualizado.found = desatualizados.length;
+
+		for (var j = 0; j < desatualizados.length; j++) { 
+			var r2 = this._createIssue(
+				desatualizados[j].sys_id, 
+				'desatualizado', 
+				'Sem atualização desde ' + desatualizados[j].updated_on.substring(0, 10)
+			); 
+
+			if (r2.created) summary.desatualizado.created++; 
+			else summary.desatualizado.existing++; 
+		}
+
+		// CIs com serial duplicado
+		var duplicados = this.findDuplicateSerials(); 
+		summary.serial_duplicado.found = duplicados.length; 
+
+		for (var k = 0; k < duplicados.length; k++) { 
+			var r3 = this._createIssue(
+				duplicados[k].sys_id, 
+				'serial_duplicado', 
+				'Serial ' + duplicados[k].serial_number + ' duplicado'
+			); 
+
+			if (r3.created) summary.serial_duplicado.created++;
+			else summary.serial_duplicado.existing++;
+		}
+
+		summary.total_found = 
+			summary.sem_dono.found + 
+			summary.desatualizado.found + 
+			summary.serial_duplicado.found;
+
+		summary.total_created = 
+			summary.sem_dono.created + 
+			summary.desatualizado.created + 
+			summary.serial_duplicado.created; 
+
+		return summary;
+	},
+
     type: 'CMDBHealthChecker'
 };]]></script>
         <sys_class_name>sys_script_include</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-19 14:00:20</sys_created_on>
         <sys_id>bf4ca3b083d553101eece430ceaad313</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>6</sys_mod_count>
         <sys_name>CMDBHealthChecker</sys_name>
         <sys_package display_value="CMDB Health Checker " source="x_2347852_cmdb_h_0">c66ce434835113101eece430ceaad38e</sys_package>
         <sys_policy/>
         <sys_scope display_value="CMDB Health Checker ">c66ce434835113101eece430ceaad38e</sys_scope>
         <sys_update_name>sys_script_include_bf4ca3b083d553101eece430ceaad313</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-19 14:11:55</sys_updated_on>
+        <sys_updated_on>2026-12-21 17:43:39</sys_updated_on>
     </sys_script_include>
 </record_update>
