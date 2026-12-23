@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>false</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>30000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <compiler_build/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>Executa diariamente a auditoria de saúde do CMDB e alerta apenas falhas ou novos problemas de severidade alta.</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>daily_cmdb_health_audit</internal_name>
+        <label_cache>[{"name":"7185f8bd-3427-4cd4-8fee-4634d6d1db3b.total_found","label":"1 - Run CMDB Audit➛Total Found","reference_display":"Total Found","type":"integer","base_type":"integer","usedInstances":{"9a35e073-7b9d-46ba-9ff1-6e9062ea8b84":[null]},"attributes":{"uiTypeLabel":"Integer","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"integer","uiUniqueId":"b9f3e53e-5922-4e5f-a463-74e494fc2acc"}},{"name":"7185f8bd-3427-4cd4-8fee-4634d6d1db3b.total_created","label":"1 - Run CMDB Audit➛Total Created","reference_display":"Total Created","type":"integer","base_type":"integer","usedInstances":{"9a35e073-7b9d-46ba-9ff1-6e9062ea8b84":[null]},"attributes":{"uiTypeLabel":"Integer","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"integer","uiUniqueId":"ff6687ac-8046-4bd0-a637-ebb8382cef37"}},{"name":"7185f8bd-3427-4cd4-8fee-4634d6d1db3b.alta_created","label":"1 - Run CMDB Audit➛Alta Created","reference_display":"Alta Created","type":"integer","base_type":"integer","usedInstances":{"a44bf62e-ec71-4a46-a260-870e3b0b13a6":["condition"],"9a35e073-7b9d-46ba-9ff1-6e9062ea8b84":[null]},"attributes":{"uiTypeLabel":"Integer","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"integer","uiUniqueId":"5d4a9942-9d10-431c-9db7-f5f546a4f018"}},{"name":"7185f8bd-3427-4cd4-8fee-4634d6d1db3b.error_message","label":"1 - Run CMDB Audit➛Error Message","reference_display":"Error Message","type":"string","base_type":"string","usedInstances":{"6b8cc5b7-cda7-41a9-9332-a31aee82cb3d":[null]},"attributes":{"uiTypeLabel":"String","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","pwd2droppable":"true","uiType":"string","uiUniqueId":"9017dd8e-cab4-4d29-8530-a726965d9e12"}},{"name":"7185f8bd-3427-4cd4-8fee-4634d6d1db3b.success","label":"1 - Run CMDB Audit➛Success","reference_display":"Success","type":"boolean","base_type":"boolean","usedInstances":{"6f80747e-c20e-4af6-a087-6017726395e4":["condition"],"1da4dfa9-667e-4df7-98c2-8da0b5a92725":["condition"]},"attributes":{"uiTypeLabel":"True/False","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"boolean","uiUniqueId":"8d702c6c-f2cc-4078-9a59-bc726976b935"}}]</label_cache>
+        <latest_snapshot/>
+        <master_snapshot/>
+        <master_snapshot_digest/>
+        <name>Daily CMDB Health Audit</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id/>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>draft</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-23 01:59:29</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>6910f58a83195b101eece430ceaad354</sys_id>
+        <sys_mod_count>19</sys_mod_count>
+        <sys_name>Daily CMDB Health Audit</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="CMDB Health Checker " source="x_2347852_cmdb_h_0">c66ce434835113101eece430ceaad38e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="CMDB Health Checker ">c66ce434835113101eece430ceaad38e</sys_scope>
+        <sys_update_name>sys_hub_flow_6910f58a83195b101eece430ceaad354</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-23 02:10:38</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>8da23dce83195b101eece430ceaad366</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=6910f58a83195b101eece430ceaad354"/>
+    <sys_variable_value action="delete_multiple" query="document_key=6910f58a83195b101eece430ceaad354"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=6910f58a83195b101eece430ceaad354"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=6910f58a83195b101eece430ceaad354^sys_idNOT INe110f58a83195b101eece430ceaad359"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>6910f58a83195b101eece430ceaad354</id>
+        <name>Daily CMDB Health Audit</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-23 01:59:29</sys_created_on>
+        <sys_id>e110f58a83195b101eece430ceaad359</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-23 01:59:29</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=e110f58a83195b101eece430ceaad359"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=6910f58a83195b101eece430ceaad354"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=6910f58a83195b101eece430ceaad354"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=6910f58a83195b101eece430ceaad354"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=6910f58a83195b101eece430ceaad354^sys_idNOT IN45303d8a83195b101eece430ceaad354"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Daily CMDB Health Audit">6910f58a83195b101eece430ceaad354</flow>
+        <generation_source/>
+        <name>Daily</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-23 02:00:00</sys_created_on>
+        <sys_id>45303d8a83195b101eece430ceaad354</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-23 02:10:38</sys_updated_on>
+        <trigger_definition display_value="Daily">89142dc0c32222002841b63b12d3ae8a</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/21SXWvcMBD8K0XPFyPfpWnrt0I46EMbaI68hGDW0vosWH1Uli9xQ/5715ZypGmNHryz2tmZQffPgqBDEo04GItiI4xLGB3QYQ7I6JGMxjblngWnIfk4iybFCTeij94e0AaCxJd7oJFBHzVG0dRSbsQJaMLbefymmYsZHNiFtfCtXS7rL5/khaz5fJBXjZR8uKsGQzqiE839w0YEiDybFubndy2zkO9AX6JWUu22/Em5/XxZd1e7rt7qHSB+ZMJ3Tv/Wkv7j960TfEroNOqzzX/CiAj6xtF8vjFwltn2gBTyn4Wn0fzGQhqxR7ahMDfPZavNyKHOGVaDNwpvQjLeZSRBR2VGeZqs+5G9cK2xh4nSXYmWkWlkPgyL+kVPEdffDv7x5+vCvXGr1dIkr4DOFaQUTTclHJfskdAyUWshBOOObYj+ZNZh1mKrNcCqJ//IS0dzdBWoRXjFYUG1Z/x6he8gmsXFd6bh4ZfVfftrWvZmH0Vxm03zhRLK3iCV5zSqaEL6ygtOr+/v5eEPuXVYqdQCAAA=</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>daily</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=6910f58a83195b101eece430ceaad354^sys_idNOT IN7d9079ca83195b101eece430ceaad3bd,ae71b54e83195b101eece430ceaad3bd,ed22f98e83195b101eece430ceaad316"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Run CMDB Audit">eb4f214a83195b101eece430ceaad341</action_type>
+        <action_type_parent display_value="Run CMDB Audit">3be3bb21839d97101eece430ceaad3e5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Daily CMDB Health Audit">6910f58a83195b101eece430ceaad354</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-23 02:01:42</sys_created_on>
+        <sys_id>7d9079ca83195b101eece430ceaad3bd</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="CMDB Health Checker ">c66ce434835113101eece430ceaad38e</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-23 02:10:03</sys_updated_on>
+        <ui_id>7185f8bd-3427-4cd4-8fee-4634d6d1db3b</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/4uOBQApu0wNAgAAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=7d9079ca83195b101eece430ceaad3bd"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent display_value="Send Email">98c181d20b100300d97d8bf637673ab5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Daily CMDB Health Audit">6910f58a83195b101eece430ceaad354</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>1da4dfa9-667e-4df7-98c2-8da0b5a92725</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-23 02:05:33</sys_created_on>
+        <sys_id>ae71b54e83195b101eece430ceaad3bd</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="CMDB Health Checker ">c66ce434835113101eece430ceaad38e</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-23 02:10:03</sys_updated_on>
+        <ui_id>6b8cc5b7-cda7-41a9-9332-a31aee82cb3d</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1YX2/bNhD/KoSfbVf+H6cvS5MVLbC0RRt0D0kgUBRlcaVEjaSaeEGAve8jDBiwz7Jvsk+yI0VZVhw7ivNnLeAnW0fe3e/ufnekdHrVYmFrvzUM97xxEA3xxBv0B563159Og8E08vYmU69Hwla7leKEwk5JiZDm+SvmuRHA35CpjOP550pCYsZDSdPW/ul5u5VhCcqaytb+1Y0lPc+oz3FAOSgeCZInNNXo7RHYaAqs1D7BckY1+lgCvAnYuILn0DnxmRHCkoHltVv0UtM0pOA0wlzRdivBaYi1kPOFRFIcvk95JYhZqsHkgVKCMKypQjqmiCaYcXTBdIwwKtx3wVVMedZ4c4IvFfsN8A76xm9EIWPEwGcpYSHAby2JfVcAWH5bLZNYMELfZ5qJtKiKxgEvCyR4nqTvihSZEtII51wvlTBXYJdmJicmSC1zCDj6FIuLj6Xf1yy12XPZ4IJgvnjCWksW5BCnrTqnWFb2fAvJ2ARPlFNbkARnGUtnfibFV2YNA8ykO+Pw0I24uAB9xWZpFxMTUxeqg7uvQX5kxZ+xZCbAYzADytc2Qf6vucFUhFh3bvb6liSwVRHJMn0Ahr9SF8J12zVHb7qJg+Gw4tqSzSdpkBNjH70r7DfFVlNeg9X1Rk3mWqP3oNY4AYrrojELciPtYLh2WL9h0QJ7Xr0F1lD/0SnvItma80/Dayi88gu6utis8zv5fhfLvfE4CMbBaDKomDQlUTgJojGekEHFnAsYXjLB8otvh9cS1XurXHc9viXfQfnFaxteuzHKUhlGIc9Din4u4W6KwDVAIAQMqrRif/9B7C+YiLRAUDs+hwm/8GyE1fzXMdaIKaSgXF10IhBz4Jc02mgucpTkSsM2DSu1tlk6YZ7Z66JPh8/Sp45QTnp0K9u+i0Z+aMOONo9+XNEdx74WS21KkjDoxBRzHXcwp1KrH+glTjJOuxDPag/fuX+77v4EOU5nZWc3CGcxFsRqbK6BVWnT9e9gc/8Wt5rV9i0aqX4IebtjqHYMhZSzhNkyF333UEKHGxlAvVrRCXmaK1adlA0glYqHh6v41pByuOWhsmPl/8DK3sY3UDquVT14Hlo2wFQqvrrBy2ATMUc7Yn4/xBxtJgGplV3lwS+U6CVynh4eH71Cb+ypjg5jSr5QeY7gsh1jlGKE85BB1RlGIfvnb/hdJfMWFh7lonB33AvFRdS3ZWJNE4x3V4Zv88KLNxY+6tfnnAjnS2w/yz1vQDJkEHY0S+cJoVIIHUAavtjF8Kx1VmyjBzXuGll/jDGB7Ly0IoEs8wFdLPJuYfpFVuiepfdy9aOUYh8VKirDKSIcK1XuMiZ86BKTooxxftZCSs85XawXFNqHFzfOUvoS1olIgbuaAn6T+nKnzSQsW1DGlE1MuXp1FYW+ljhVkZDJ/iikU280pp1pFAw7w1HU6+xN4F9/RMa9wZAOaLR3fV2GsBk8uEIIE0IzrSoXfpSnljIKMAFQQ83LUtF75jBcpajSLCxNHYHoA9h/GzYJ00LpOMz2F0M55F2qRks12QTgLvUCqBBcs6xTgbXvQFZ4IrKb2xyqcm8PddDHPC0YfGBojgqCz/RLZNgo0TFVCs9oI2BKY6nLnau2XW8Y5QbGMLi/aJ5vO+U7BNpD31ep5unfv/5cg/NuwZpIYKwtd3iV0239wGjWIkVVzVdbyY8wwSH1m9DedNgy6LXWUCqWutZ8T2IU9iMz2YtclibewyxHi62otIMyZu4FCIRolR+Q+ntxrphzneKU6DDg9i0at4/IVNgB6Ur++x+NS1Gk/n7lWhW442H1FuWOi9tOHntranjcPM1x8jgT/psZoLuBthtou4H22ANtu5e6NyfHP5WvdA1u9ovvGcW9fuWi717mYp3w6lVu8mjfM8aj0WC8e5lb/qCRXYT9UIosc7E96KPG+X9plqEFiiIAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ae71b54e83195b101eece430ceaad3bd"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent display_value="Send Email">98c181d20b100300d97d8bf637673ab5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Daily CMDB Health Audit">6910f58a83195b101eece430ceaad354</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>a44bf62e-ec71-4a46-a260-870e3b0b13a6</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-23 02:08:30</sys_created_on>
+        <sys_id>ed22f98e83195b101eece430ceaad316</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="CMDB Health Checker ">c66ce434835113101eece430ceaad38e</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-23 02:10:03</sys_updated_on>
+        <ui_id>9a35e073-7b9d-46ba-9ff1-6e9062ea8b84</ui_id>
+        <updation_source/>
+        <values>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</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ed22f98e83195b101eece430ceaad316"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=6910f58a83195b101eece430ceaad354"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=6910f58a83195b101eece430ceaad354^sys_idNOT IN14c1b5c683195b101eece430ceaad336,ea31f50a83195b101eece430ceaad384"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">1082b5ce83195b101eece430ceaad318</block>
+        <comment/>
+        <connected_to>1da4dfa9-667e-4df7-98c2-8da0b5a92725</connected_to>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Daily CMDB Health Audit">6910f58a83195b101eece430ceaad354</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Else If">666e5545c3e232002841b63b12d3ae99</logic_definition>
+        <order>4</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-23 02:06:47</sys_created_on>
+        <sys_id>14c1b5c683195b101eece430ceaad336</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_scope display_value="CMDB Health Checker ">c66ce434835113101eece430ceaad38e</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-23 02:10:38</sys_updated_on>
+        <ui_id>a44bf62e-ec71-4a46-a260-870e3b0b13a6</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Uy27bMBD8FUNnWdDLjutb0CJAgTYBmiCXNhBW5MoiSpEqSdlxDf97l3okRh4I2gI99SbOcndmlrs6BLpzbefsjT63VmxUsP56FwZCeYy+D4GCBoN1wLTiwgmtih4Igy3IzgcucTerxaaeWdyiEW4/E9Z2/gYXtpWwv33zIquF5AZH7hYMMTg0wfrwJOT2LRYSSpRU79oZoTaULjidqhiq5B1LWJYuszSO01WelMusTFKeAUJK96bE95OV2aceCV/16PkItxOTNtzLSuIwwHuHiiNRVyAthkEDioPTZv+AGAR+peQjUAvlqBwVqlG2w1cD91b8JJZ0sfApFZJbhkPw4ViMvRxgVmvB8Kr1UgfEQSnHHKZl16jLwZF/Baygk256BUI6S/Ww9fK9nlFcdV3r3ZeJ8EKo3uoYlJqBfDiBo4aUnUPrnwglNlSoaKBtqU1Fa/RW9MmkpYk2kg5RJfWOSP2ERcC88Ii6BdEF4R96+BaM8C4+UxlKHmSWYAUr+mmkcs6QhWPfluJH5wUNBkcrxdANumCZEa07J54tjqqP4fNRPpniw+EsWS2qVcnnWZ6ezXPG8/mqQpznyyznS57wMisjkA4KRg/rkB+P37o4zjB+Pup/We0f7EPy0j68sAmvL0H6xhL4x/rtHYjj+P8SnC6BsMUwzKO3nvyPd+DOD/zAYIcJ4siEJSE3Hvs4/fV9YE+jINgptNPmu7fwiB1/AT2x0dU/BgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">d082b5ce83195b101eece430ceaad312</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Daily CMDB Health Audit">6910f58a83195b101eece430ceaad354</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-23 02:04:28</sys_created_on>
+        <sys_id>ea31f50a83195b101eece430ceaad384</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_scope display_value="CMDB Health Checker ">c66ce434835113101eece430ceaad38e</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-23 02:10:38</sys_updated_on>
+        <ui_id>1da4dfa9-667e-4df7-98c2-8da0b5a92725</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UTW/bMAz9K4XPieHPNM0t2BBgwLYCa9HLVhi0RCfCZMmz5KRZkP8+yrLTYE0x7OO4m/UoPr5HkT4EurNNZ829Xhoj1ipYfH6cBEI5jL4PgYIag0XAtOLCCq2KHpgEW5CdCyw7wq9WICRygrkwjYT9w+Uo2wjJWxyqNNASl8U2WBx+Ctl9g4WEEiWR3NlWqDWlC06nKoIqvmExS5NZmkRRMs/icpaWccJTQEjp3pj4ZhR99b5HJq+6cfUIN2Ml3XInK44mAT5ZVJzkLyqQBidBDYqD1e3+hLQI/FbJZ2AjlCU6ItqgbPxXDU9GfKcqSZ67lArJLUMfPB2LoYEeZhstGN42TqpHLJRyyGFadrX66B251mMFnbRj6wnpDPFh4+Q7PYO46m6jd5/GgiuheqtDUGoG8nQCSw0pO4vGPRFKrImoqKFpqE1F0+qt6JNJSx2uJR3CSuodFXWzFAJzwkPqFoQrwt/28AO0wrn4QDSU7GWWYAQr+rkjOtuShWPfluJb5wR5g4OVwneDLhjWisYuqc4WB9XHycuhPZvXw+E6nufVvOTTNEuupxnj2XReIU6zWZrxGY95mZah6RhDY47HL10Upbxnfjnef0f2L7bhBvIqj6P88jZks0vbcGEPXl+B5Bcr4J7qtzcgiqL/K3C+AsIUfpQHb35E/nQDHt24+wrGTxBHJgwJuXfYu/Hv7gJ7GgXBzqGdbr86C8/Y8QfakysBJwYAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=6910f58a83195b101eece430ceaad354^sys_idNOT IN4162f98e83195b101eece430ceaad3a4,4562f98e83195b101eece430ceaad3a3,7ab1f54e83195b101eece430ceaad33a,8562f98e83195b101eece430ceaad3a4,8962f98e83195b101eece430ceaad3a3"/>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>6910f58a83195b101eece430ceaad354</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{7185f8bd-3427-4cd4-8fee-4634d6d1db3b.total_created}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-23 02:09:33</sys_created_on>
+        <sys_id>4162f98e83195b101eece430ceaad3a4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="CMDB Health Checker ">c66ce434835113101eece430ceaad38e</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-23 02:09:33</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>84b8f2f7-2630-480c-a9ad-aa4f3119e98a</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>6910f58a83195b101eece430ceaad354</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{7185f8bd-3427-4cd4-8fee-4634d6d1db3b.total_found}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-23 02:09:33</sys_created_on>
+        <sys_id>4562f98e83195b101eece430ceaad3a3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="CMDB Health Checker ">c66ce434835113101eece430ceaad38e</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-23 02:09:33</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>62b58421-4033-4b33-bee3-b5593de5fd04</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>6910f58a83195b101eece430ceaad354</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{7185f8bd-3427-4cd4-8fee-4634d6d1db3b.error_message}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-23 02:06:40</sys_created_on>
+        <sys_id>7ab1f54e83195b101eece430ceaad33a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="CMDB Health Checker ">c66ce434835113101eece430ceaad38e</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-23 02:06:40</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>5de9056e-9fb4-45f1-87b4-25c6134e3ef8</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>6910f58a83195b101eece430ceaad354</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{7185f8bd-3427-4cd4-8fee-4634d6d1db3b.alta_created}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-23 02:09:33</sys_created_on>
+        <sys_id>8562f98e83195b101eece430ceaad3a4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="CMDB Health Checker ">c66ce434835113101eece430ceaad38e</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-23 02:09:33</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>3e4f424a-bf7d-40ab-8349-b622cb145653</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>6910f58a83195b101eece430ceaad354</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{7185f8bd-3427-4cd4-8fee-4634d6d1db3b.total_created}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-23 02:09:33</sys_created_on>
+        <sys_id>8962f98e83195b101eece430ceaad3a3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="CMDB Health Checker ">c66ce434835113101eece430ceaad38e</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-23 02:09:33</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>ec4ff06b-5738-4140-a260-8b9eed1d2c85</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_flow_variable action="delete_multiple" query="model=6910f58a83195b101eece430ceaad354"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_6910f58a83195b101eece430ceaad354"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_6910f58a83195b101eece430ceaad354"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_6910f58a83195b101eece430ceaad354"/>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=6910f58a83195b101eece430ceaad354"/>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=6910f58a83195b101eece430ceaad354"/>
+</record_update>
